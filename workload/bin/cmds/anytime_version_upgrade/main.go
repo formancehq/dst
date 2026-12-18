@@ -35,7 +35,8 @@ func main() {
 		return
 	}
 
-	if random.RandomChoice([]uint8{0, 1}) == 1 {
+	choice, _ := random.RandomChoice([]uint8{0, 1})
+	if choice == 1 {
 		path, ok := os.LookupEnv("ANTITHESIS_STOP_FAULTS")
 		if !ok {
 			log.Fatal("failed to find fault pausing executable")

@@ -86,7 +86,8 @@ func SubmitBulk(
 }
 
 func RandomBulkElement(time time.Time) shared.V2BulkElement {
-	switch random.RandomChoice([]uint8{0}) {
+	choice, _ := random.RandomChoice([]uint8{0})
+	switch choice {
 	case 0:
 		return shared.CreateV2BulkElementCreateTransaction(
 			shared.V2BulkElementCreateTransaction{

@@ -56,12 +56,13 @@ func CreateTransaction(
 	presentTime *time.Time,
 ) {
 	offsetTime := presentTime.Add(time.Duration(-int64(random.GetRandom() % 10)))
-	txTime := random.RandomChoice([]*time.Time{
+	txTime, _ := random.RandomChoice([]*time.Time{
 		nil,
 		&offsetTime,
 	})
 
-	switch random.RandomChoice([]uint8{0, 1}) {
+	choice, _ := random.RandomChoice([]uint8{0, 1})
+	switch choice {
 	case 0:
 		CreateRandomPostingsTransaction(ctx, client, ledger, txTime)
 	case 1:

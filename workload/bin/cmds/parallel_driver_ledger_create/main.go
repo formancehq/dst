@@ -18,7 +18,8 @@ func main() {
 	ledger := fmt.Sprintf("ledger-%d", id)
 
 	bucket := ledger
-	if random.RandomChoice([]bool{false, true}) {
+	useBucket, _ := random.RandomChoice([]bool{false, true})
+	if useBucket {
 		id := random.GetRandom() % 5
 		bucket = fmt.Sprintf("bucket-%d", id)
 	}
