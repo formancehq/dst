@@ -19,7 +19,8 @@ func RandomBigInt() *big.Int {
 }
 
 func GetRandomAddress() string {
-	return random.RandomChoice([]string{"world", fmt.Sprintf("users:%d", random.GetRandom()%USER_ACCOUNT_COUNT)})
+	v, _ := random.RandomChoice([]string{"world", fmt.Sprintf("users:%d", random.GetRandom()%USER_ACCOUNT_COUNT)})
+	return v
 }
 
 func RandomPostings() []shared.V2Posting {
@@ -29,7 +30,7 @@ func RandomPostings() []shared.V2Posting {
 		source := GetRandomAddress()
 		destination := GetRandomAddress()
 		amount := RandomBigInt()
-		asset := random.RandomChoice([]string{"USD/2", "EUR/2", "COIN"})
+		asset, _ := random.RandomChoice([]string{"USD/2", "EUR/2", "COIN"})
 
 		postings = append(postings, shared.V2Posting{
 			Amount:      amount,
@@ -44,10 +45,11 @@ func RandomPostings() []shared.V2Posting {
 
 func RandomTimestamp(presentTime time.Time) *time.Time {
 	offsetTime := presentTime.Add(time.Duration(-int64(random.GetRandom() % 10)))
-	return random.RandomChoice([]*time.Time{
+	v, _ := random.RandomChoice([]*time.Time{
 		nil,
 		&offsetTime,
 	})
+	return v
 }
 
 func RandomMetadata() map[string]string {
